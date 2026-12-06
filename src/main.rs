@@ -1,7 +1,7 @@
 use std::env;
 use std::io::{self, stdout};
 
-use crossterm::event::{self, Event};
+use crossterm::event::{self, Event, KeyEventKind};
 
 mod editor;
 mod terminalguard;
@@ -25,8 +25,8 @@ fn main() -> io::Result<()> {
     loop {
         editor.refresh_screen(&mut out)?;
 
-        if let Event::Key(key_event) = event::read()?
-            && editor.handle_key(key_event.code, key_event.modifiers)
+        if let Event::Key(key_event) = event::read()? && key_event.kind == KeyEventKind::Press
+            && editor.handle_key(key_event.code, key_event.modifiers) 
         {
             break;
         }
